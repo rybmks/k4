@@ -6,12 +6,10 @@ use std::collections::{BinaryHeap, HashMap, VecDeque};
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct SimulationConfig {
-    /// Mean arrival rate, in laundry orders per hour.
     pub arrival_rate_per_hour: f64,
     pub washer_count: usize,
     pub wash_duration_minutes: f64,
     pub opening_hours: f64,
-    /// Maximum number of orders waiting; orders in service do not use queue slots.
     pub max_queue_length: usize,
     pub handling_time_min_minutes: f64,
     pub handling_time_max_minutes: f64,
@@ -72,9 +70,7 @@ pub struct SimulationStats {
     pub completed: u64,
     pub completed_after_close: u64,
     pub mean_wait_minutes: f64,
-    /// Time-weighted mean queue length during the opening period only.
     pub mean_queue_length_open: f64,
-    /// Fraction of washer capacity used during the opening period.
     pub washer_utilization_open: f64,
     pub simulation_end_minutes: f64,
     pub max_queue_length_observed: usize,
@@ -96,7 +92,6 @@ enum EventKind {
 }
 
 impl EventKind {
-    // At an exact timestamp, complete service before accepting an arrival.
     fn priority(&self) -> u8 {
         match self {
             Self::WasherComplete { .. } => 0,
