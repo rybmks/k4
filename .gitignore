@@ -1,6 +1,5 @@
 target/
 verification/
-results.csv
 research/
 .Ds_Store
 Cargo.lock
