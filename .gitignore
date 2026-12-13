@@ -1,5 +1,4 @@
 target/
 verification/
-research/
 .Ds_Store
 Cargo.lock

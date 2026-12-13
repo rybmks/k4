@@ -1,0 +1,13 @@
+[system]
+arrival_rate_per_hour = 1.5
+washer_count = 3
+wash_duration_minutes = 40.0
+opening_hours = 12.0
+max_queue_length = 5
+handling_time_min_minutes = 1.0
+handling_time_max_minutes = 5.0
+
+[experiment]
+replications = 100
+base_seed = 20261406
+output_csv = "test4.csv"
